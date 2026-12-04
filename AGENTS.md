@@ -31,6 +31,7 @@ bun run --cwd packages/backend db:generate  # Drizzle migration after a schema c
 - Dropsea stores no bytes. The person's own client uploads (`oxy.assets.upload`) and links the file to this application (`oxy.assets.link`); the link is how the person adds it to Dropsea, and without it the backend cannot read the file (`files:linked:read`, oxy ADR 0021).
 - First-party never asks people for permissions: this app acts for a person with `actingFor` on what oxy's first-party registry declares (oxy ADR 0066); permissions, scopes and consent are only for third parties.
 - The backend returns asset ids and never mints a URL; each client resolves ids with its own session (`oxy.assets.urls`), so a private photo is only readable by someone Oxy allows.
+- The web Worker 404s any address without a screen: after adding or removing one under `app/`, run `bun run --cwd packages/frontend generate:routes`, and disallow a screen of a person's files in `public/robots.txt`. The home page's crawlable words are `worker/pages.js`.
 - Seed colours are computed once when an item is added (`@oxy.so/bloom/color-engine` over a 48x48 thumbnail) and travel with the item, so screens theme without reading pixels.
 - Size and capture time are read from the bytes when the item is added and copied onto the row, because Oxy Files keeps no capture time and a page must not need a call per photo.
 - Every environment-dependent value comes from an environment variable; document it in the package's `.env.example`.

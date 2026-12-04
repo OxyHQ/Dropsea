@@ -9,6 +9,7 @@
     "ios": "expo run:ios",
     "web": "expo start --web",
     "export:web": "expo export --platform web && oxy-web-pwa dist --theme-color=#f7ebf0,#1f031d",
+    "generate:routes": "node scripts/generate-app-routes.js",
     "typecheck": "bun ../../scripts/generate-router-types.mjs && tsc --noEmit && tsc --noEmit -p tsconfig.test.json",
     "test": "bun test"
   },
@@ -65,6 +66,7 @@
     "zustand": "^5.0.16"
   },
   "devDependencies": {
+    "@expo/router-server": "~58.0.21",
     "@tailwindcss/postcss": "4.3.4",
     "@types/bun": "^1.4.4",
     "@types/react": "~19.3.0",

@@ -1,0 +1,14 @@
+# Dropsea
+
+> Photos and files by Oxy. Dropsea organises what a person keeps in Oxy Files; the files themselves stay in Oxy Files.
+
+On the web, Dropsea runs in the browser at https://dropsea.net/ and uses an Oxy account to sign in.
+
+- Oxy Files and photos: signed in, a person sees their Oxy Files, and the photos and videos among them in Photos.
+- Files: view them as icons or as a list, search by name, preview, upload, download, and move to the Trash and put back.
+- Albums: they need Dropsea's online service, which is not available yet on dropsea.net.
+- Languages: English and Spanish.
+
+## Links
+
+- [Dropsea](https://dropsea.net/): the home page and the app
