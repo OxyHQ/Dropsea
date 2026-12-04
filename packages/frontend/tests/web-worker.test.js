@@ -1,0 +1,86 @@
+import { describe, expect, test } from 'bun:test';
+import { readdirSync, readFileSync } from 'node:fs';
+import path from 'node:path';
+import generate from '../scripts/generate-app-routes.js';
+import patterns from '../worker/app-routes.generated.json';
+import worker from '../worker/index.js';
+import { HOME, HOME_URL } from '../worker/pages.js';
+
+const read = (file) => readFileSync(path.join(import.meta.dir, '..', file), 'utf8');
+const SHELL = read('public/index.html');
+const env = {
+  ASSETS: {
+    fetch: async () => new Response(SHELL, { headers: { 'content-type': 'text/html' } }),
+  },
+};
+const get = (pathname) => worker.fetch(new Request(new URL(pathname, HOME_URL)), env);
+
+describe('the web Worker', () => {
+  test('knows the screens app/ has now', () => {
+    expect(patterns).toEqual(generate.appRoutePatterns());
+  });
+
+  test('gives the home page its own head and words', async () => {
+    const response = await get('/');
+    const html = await response.text();
+    expect(response.status).toBe(200);
+    expect(response.headers.get('x-robots-tag')).toBeNull();
+    expect(html.match(/<h1>/g)).toHaveLength(1);
+    expect(html.match(/<title>/g)).toHaveLength(1);
+    expect(html).toContain(`<title>${HOME.title}</title>`);
+    expect(html.match(/property="og:title"/g)).toHaveLength(1);
+    expect(html).toContain('<meta name="description"');
+    expect(html).toContain(`<link rel="canonical" href="${HOME_URL}">`);
+
+    const words = html
+      .match(/<main[\s\S]*<\/main>/)?.[0]
+      .replace(/<style>[\s\S]*?<\/style>/, '')
+      .replace(/<[^>]+>/g, ' ')
+      .split(/\s+/)
+      .filter(Boolean);
+    expect(words?.length).toBeGreaterThanOrEqual(150);
+
+    const data = JSON.parse(html.match(/ld\+json">([\s\S]*?)<\/script>/)?.[1] ?? '');
+    expect(data['@graph'].map((node) => node['@type'])).toEqual([
+      'Organization',
+      'WebSite',
+      'SoftwareApplication',
+    ]);
+  });
+
+  test('serves a screen of the app unindexed, without the home page words', async () => {
+    for (const pathname of ['/cloud', '/photos', '/albums/al1', '/tags/v1.2', '/files?uri=x']) {
+      const response = await get(pathname);
+      expect([pathname, response.status]).toEqual([pathname, 200]);
+      expect(response.headers.get('x-robots-tag')).toBe('noindex, nofollow');
+      expect(await response.text()).toBe(SHELL);
+    }
+  });
+
+  test('answers an unknown page and a missing file with a 404', async () => {
+    const unknown = await get('/nope');
+    expect(unknown.status).toBe(404);
+    expect(unknown.headers.get('x-robots-tag')).toBe('noindex, nofollow');
+    for (const pathname of ['/missing.png', '/_expo/static/js/web/gone.js', '/.well-known/x']) {
+      const response = await get(pathname);
+      expect([pathname, response.status]).toEqual([pathname, 404]);
+      expect(response.headers.get('content-type')).toStartWith('text/plain');
+    }
+  });
+});
+
+describe('crawler files', () => {
+  test('list the home page, as its canonical spells it', () => {
+    const locations = [...read('public/sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)];
+    expect(locations.map((match) => match[1])).toEqual([HOME_URL]);
+    expect(read('public/robots.txt')).toContain(`Sitemap: ${HOME_URL}sitemap.xml`);
+  });
+
+  test('keep every screen of a person’s files out of crawling', () => {
+    const screens = readdirSync(path.join(import.meta.dir, '../app/(browser)'))
+      .filter((name) => name !== 'index.tsx' && name !== '_layout.tsx')
+      .map((name) => `Disallow: /${name.replace(/\.tsx$/, '')}`);
+    const robots = read('public/robots.txt').split('\n');
+    expect(robots.filter((line) => screens.includes(line)).sort()).toEqual(screens.sort());
+  });
+});

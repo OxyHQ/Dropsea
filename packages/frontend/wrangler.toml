@@ -10,13 +10,15 @@ compatibility_date = "2026-10-13"
 workers_dev = false
 preview_urls = false
 
-# `web.output: "single"`: one index.html and hashed assets. A navigation to any
-# path gets index.html without running the Worker (navigations prefer assets
-# from compatibility date 2025-04-01), so a deep link opens the app; any other
-# request that matches no file runs `worker/index.js`, which says 404.
+# `web.output: "single"`: one index.html and hashed assets. A miss is a 404 from
+# the asset server, never the shell: `worker/index.js` runs for `/` (the home
+# page's head and words) and for every miss, and decides which misses are
+# screens of the app.
 [assets]
 directory = "./dist"
-not_found_handling = "single-page-application"
+binding = "ASSETS"
+not_found_handling = "none"
+run_worker_first = ["/"]
 
 # Cloudflare writes the hostname's DNS record itself; dropsea.net must have no
 # other record for it.

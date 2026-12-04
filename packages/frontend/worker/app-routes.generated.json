@@ -1,0 +1,12 @@
+[
+  "^(?:/\\(browser\\))?(?:/)?$",
+  "^(?:/\\(browser\\))?/albums(?:/)?$",
+  "^(?:/\\(browser\\))?/albums/(?<id>[^/]+?)(?:/)?$",
+  "^(?:/\\(browser\\))?/backups(?:/)?$",
+  "^(?:/\\(browser\\))?/cloud(?:/)?$",
+  "^(?:/\\(browser\\))?/files(?:/)?$",
+  "^(?:/\\(browser\\))?/photos(?:/)?$",
+  "^(?:/\\(browser\\))?/tags/(?<name>[^/]+?)(?:/)?$",
+  "^(?:/\\(browser\\))?/trash(?:/)?$",
+  "^/_sitemap(?:/)?$"
+]

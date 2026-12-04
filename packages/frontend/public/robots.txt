@@ -1,0 +1,22 @@
+User-agent: *
+Allow: /
+# Screens of a person's own files: nothing there is for a search result.
+Disallow: /albums
+Disallow: /backups
+Disallow: /cloud
+Disallow: /files
+Disallow: /photos
+Disallow: /tags
+Disallow: /trash
+
+# Crawlers that collect training data.
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: CCBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: Bytespider
+User-agent: meta-externalagent
+Disallow: /
+
+Sitemap: https://dropsea.net/sitemap.xml
