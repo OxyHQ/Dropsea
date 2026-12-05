@@ -48,6 +48,31 @@ describe('the web Worker', () => {
     ]);
   });
 
+  test('hides the prerender from JS-enabled browsers via a head style, keeps it for noscript', async () => {
+    const response = await get('/');
+    const html = await response.text();
+
+    // The SEO text content must still be present (for crawlers).
+    expect(html).toContain(`<h1>${HOME.heading}</h1>`);
+    expect(html).toContain(`<p>${HOME.intro}</p>`);
+
+    // The prerender-hide style must appear in <head>, before <body.
+    const headEnd = html.indexOf('</head>');
+    const bodyStart = html.indexOf('<body');
+    const headSection = html.slice(0, bodyStart);
+    const hideStyle =
+      headSection.includes('id="seo-prerender-hide"') &&
+      headSection.includes('display:none!important');
+    expect(hideStyle).toBe(true);
+
+    // The noscript override must also be present.
+    expect(headSection).toContain('<noscript>');
+    expect(headSection).toContain('#static-home{display:block!important}');
+
+    // The prerender element uses the correct id.
+    expect(html).toContain('id="static-home"');
+  });
+
   test('serves a screen of the app unindexed, without the home page words', async () => {
     for (const pathname of ['/cloud', '/photos', '/albums/al1', '/tags/v1.2', '/files?uri=x']) {
       const response = await get(pathname);

@@ -36,7 +36,11 @@ const STRUCTURED_DATA = {
 };
 
 // The social image and the Twitter card type are already in `public/index.html`.
+// Hide the prerendered SEO content from JS-enabled browsers (prevents paint flash)
+// while keeping it visible for crawlers / noscript clients.
 const HEAD_TAGS = [
+  `<style id="seo-prerender-hide">#static-home{display:none!important}</style>`,
+  `<noscript><style>#static-home{display:block!important}</style></noscript>`,
   `<meta name="description" content="${HOME.description}">`,
   `<link rel="canonical" href="${HOME_URL}">`,
   '<meta property="og:site_name" content="Dropsea">',
@@ -51,8 +55,8 @@ const HEAD_TAGS = [
 
 /**
  * Inside `#root`, so React replaces it when it mounts; the export's reset stops the body
- * scrolling, so it scrolls itself. The service worker keeps one shell and serves it offline for
- * other addresses, so the script takes these words out anywhere but `/`.
+ * scrolling, so it scrolls itself. The prerender is hidden by CSS in the `<head>` on every
+ * page with JS (no paint flash) and shown for noscript crawlers.
  */
 const HOME_BODY = `<main id="static-home"><style>
 #static-home{flex:1;overflow-y:auto;padding:40px 24px;font-family:system-ui,sans-serif;line-height:1.6;background:#f7ebf0;color:#1f031d}
@@ -63,9 +67,7 @@ const HOME_BODY = `<main id="static-home"><style>
 @media (prefers-color-scheme:dark){#static-home{background:#1f031d;color:#f7ebf0}}
 </style><h1>${HOME.heading}</h1><p>${HOME.intro}</p>${HOME.sections
   .map(({ title, text }) => `<h2>${title}</h2><p>${text}</p>`)
-  .join(
-    '',
-  )}</main><script>if(location.pathname!=='/')document.getElementById('static-home').remove()</script>`;
+  .join('')}</main>`;
 
 /** The shell as the home page. */
 export function renderHome(shell) {
