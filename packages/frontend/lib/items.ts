@@ -77,12 +77,7 @@ export interface CloudTrashItem extends ItemFacts {
 }
 
 export type Item =
-  | LocalItem
-  | CloudItem
-  | AlbumPhoto
-  | AlbumEntry
-  | LocalTrashItem
-  | CloudTrashItem;
+  LocalItem | CloudItem | AlbumPhoto | AlbumEntry | LocalTrashItem | CloudTrashItem;
 
 export type TrashItem = LocalTrashItem | CloudTrashItem;
 

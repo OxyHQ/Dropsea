@@ -39,14 +39,7 @@ export const UNDO_LIMIT = 100;
 
 /** What the person did, as the Edit menu names it. */
 export type UndoAction =
-  | 'move'
-  | 'copy'
-  | 'duplicate'
-  | 'rename'
-  | 'new-folder'
-  | 'trash'
-  | 'put-back'
-  | 'tags';
+  'move' | 'copy' | 'duplicate' | 'rename' | 'new-folder' | 'trash' | 'put-back' | 'tags';
 
 /** An item whose tags changed: a file on this device or an Oxy Files asset. */
 export type TagTarget = { kind: 'file'; uri: string } | { kind: 'asset'; assetId: string };

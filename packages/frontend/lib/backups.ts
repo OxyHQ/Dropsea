@@ -148,13 +148,7 @@ export async function planRestore(
  * `PlatformBackupError`), for the words the person reads.
  */
 export type BackupProblem =
-  | 'unavailable'
-  | 'not-permitted'
-  | 'not-found'
-  | 'refused'
-  | 'denied'
-  | 'cancelled'
-  | 'io';
+  'unavailable' | 'not-permitted' | 'not-found' | 'refused' | 'denied' | 'cancelled' | 'io';
 
 const PROBLEMS: readonly BackupProblem[] = [
   'unavailable',
