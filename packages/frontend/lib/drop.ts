@@ -7,9 +7,7 @@ import { type Item, itemKind, type LocalItem, type Location } from '@/lib/items'
 import { isSameUri, isWithinUri, type LocalPlace, parentUri } from '@/lib/local-places';
 
 export type DropTarget =
-  | { kind: 'folder'; uri: string }
-  | { kind: 'cloud' }
-  | { kind: 'album'; albumId: string };
+  { kind: 'folder'; uri: string } | { kind: 'cloud' } | { kind: 'album'; albumId: string };
 
 export type DropAction = 'move' | 'upload' | 'add-to-album';
 
@@ -47,9 +45,7 @@ export function placeAmong(
  * drags does; or nothing for a move holding one of the platform's places, which says why.
  */
 export type FilesDrop =
-  | { kind: 'go' }
-  | { kind: 'into-itself' }
-  | { kind: 'place'; place: LocalPlace };
+  { kind: 'go' } | { kind: 'into-itself' } | { kind: 'place'; place: LocalPlace };
 
 export function filesDrop(
   uris: readonly string[],

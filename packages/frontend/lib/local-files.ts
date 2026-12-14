@@ -29,8 +29,7 @@ export function deviceFolderUri(): string {
 
 /** What came of one item of a change to several. */
 export type LocalOutcome =
-  | { key: string; ok: true; uri: string }
-  | { key: string; ok: false; problem: FileProblem };
+  { key: string; ok: true; uri: string } | { key: string; ok: false; problem: FileProblem };
 
 function entryAt(item: Pick<LocalItem, 'uri' | 'isFolder'>): Directory | File {
   return item.isFolder ? new Directory(item.uri) : new File(item.uri);
@@ -105,8 +104,7 @@ export function namesIn(folderUri: string): string[] {
 
 /** Why a new folder or a rename did not happen: the name, or the file system. */
 export type ChangeProblem =
-  | { kind: 'name'; problem: NameProblem }
-  | { kind: 'file'; problem: FileProblem };
+  { kind: 'name'; problem: NameProblem } | { kind: 'file'; problem: FileProblem };
 
 export type LocalChange = { ok: true; item: LocalItem } | { ok: false; why: ChangeProblem };
 

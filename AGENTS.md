@@ -4,16 +4,21 @@ Photos and files by Oxy: organises what a person keeps in Oxy Files into albums;
 
 ## Commands
 
+| Command             | Does                                                                    |
+| ------------------- | ----------------------------------------------------------------------- |
+| `bun run lint`      | Read-only style and lint checks.                                        |
+| `bun run format`    | Writes formatting.                                                      |
+| `bun run typecheck` | Type checks.                                                            |
+| `bun run test`      | Tests.                                                                  |
+| `bun run check`     | What CI runs: lint, typecheck and test together, never modifying files. |
+
 ```bash
 bun install
 bun run --cwd packages/backend db:up        # local Postgres on 127.0.0.1:5434
 bun run --cwd packages/backend db:migrate --target-database=dropsea_dev
 bun run --cwd packages/backend dev          # API
 bun run --cwd packages/frontend web         # Expo web app
-bun run typecheck                           # shared-types, backend, frontend
-bun run test                                # backend + frontend
-bun run lint                                # Biome; lint:fix and format write
-bun run doctor:oxy                          # Oxy dependency freshness
+bun run doctor:oxy                          # Oxy dependency freshness (also in check)
 bun run --cwd packages/backend db:generate  # Drizzle migration after a schema change
 ```
 
@@ -39,17 +44,19 @@ bun run --cwd packages/backend db:generate  # Drizzle migration after a schema c
 ## Boundaries
 
 Never:
+
 - Commit `.env`, tokens or credentials; they leak through git history.
 - Add `as any`, `@ts-ignore`, `!` assertions or `console.log`; the full list is in `docs/agent-rules.md`.
 - Force-push a shared branch; others rebase on it.
 
 Ask first:
+
 - Before changing the Oxy-linked asset flow above; it decides which files the backend can read.
 - When the first approach fails or is rejected; ask which direction to take rather than stacking workarounds.
 
 ## Testing
 
-- Run `bun run typecheck` and `bun run test` for any code change; CI also runs `biome ci .`, `doctor:oxy` and the migrations against `dropsea_test`.
+- Run `bun run check` for any code change (the backend tests need `DATABASE_URL` and migrations); CI migrates `dropsea_test` and runs `bun run check`.
 - Layout, navigation and animation changes need a check in a real foregrounded browser or device build; types and unit tests do not catch them.
 - Done means CI green and the original symptom re-checked against the real request path.
 
