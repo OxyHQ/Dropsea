@@ -9,11 +9,13 @@ Disallow: /photos
 Disallow: /tags
 Disallow: /trash
 
+User-agent: Google-Extended
+Allow: /
+
 # Crawlers that collect training data.
 User-agent: GPTBot
 User-agent: ClaudeBot
 User-agent: CCBot
-User-agent: Google-Extended
 User-agent: Applebot-Extended
 User-agent: Bytespider
 User-agent: meta-externalagent
