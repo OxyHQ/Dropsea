@@ -10,7 +10,7 @@
   "packageManager": "bun@1.4.5",
   "scripts": {
     "prepare": "node scripts/install-git-hooks.mjs || true",
-    "verify": "bun scripts/pre-push.mjs --all",
+    "verify": "sh .githooks/pre-push --all",
     "typecheck": "bun run --cwd packages/shared-types typecheck && bun run --cwd packages/backend typecheck && bun run --cwd packages/frontend typecheck",
     "test": "bun run --cwd packages/backend test && bun run --cwd packages/frontend test",
     "lint": "biome check .",
@@ -21,7 +21,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.11",
-    "@oxy.so/doctor": "1.11.0"
+    "@oxy.so/doctor": "1.12.0"
   },
   "overrides": {
     "react": "19.3.0",
