@@ -17,9 +17,10 @@ import { usePlatformFiles } from '@oxy.so/bloom/platform-surface';
 import { useWindowSizeLimits } from '@oxy.so/bloom/window';
 import { ProfileButton } from '@oxy.so/services/ui/client';
 import { Slot, usePathname } from 'expo-router';
-import { Image } from 'react-native';
+import { Image, View } from 'react-native';
 import { AlbumNameDialog } from '@/components/AlbumNameDialog';
 import { ClashAlert } from '@/components/ClashAlert';
+import { EcosystemLinks } from '@/components/EcosystemLinks';
 import { SettingsDialog } from '@/components/SettingsDialog';
 import { useBrowser } from '@/components/BrowserProvider';
 import { useAlbumActions } from '@/hooks/use-album-actions';
@@ -129,10 +130,14 @@ export function BrowserShell() {
             const target = locations.get(item.key);
             if (target) navigate(target);
           },
-          footer:
-            isSignedIn && !isChooser
-              ? ({ collapsed }) => <ProfileButton expanded={!collapsed} placement="up" />
-              : undefined,
+          footer: isChooser
+            ? undefined
+            : ({ collapsed }) => (
+                <View>
+                  {isSignedIn ? <ProfileButton expanded={!collapsed} placement="up" /> : null}
+                  <EcosystemLinks />
+                </View>
+              ),
           dock: { peek: true },
         }}
         panelLayout={{

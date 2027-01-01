@@ -3,7 +3,7 @@
  * the home page has (its head and the words readable without the app) is written into that
  * shell here.
  */
-import { HOME, HOME_URL } from './pages.js';
+import { ECOSYSTEM_LINKS, HOME, HOME_URL } from './pages.js';
 
 const STRUCTURED_DATA = {
   '@context': 'https://schema.org',
@@ -64,10 +64,14 @@ const HOME_BODY = `<main id="static-home"><style>
 #static-home h1{font-size:32px;line-height:1.2;font-weight:700}
 #static-home h2{font-size:20px;font-weight:600;margin-top:24px}
 #static-home p{margin-top:8px}
+#static-home footer{display:flex;gap:16px;margin-top:32px}
+#static-home footer a{color:inherit}
 @media (prefers-color-scheme:dark){#static-home{background:#1f031d;color:#f7ebf0}}
 </style><h1>${HOME.heading}</h1><p>${HOME.intro}</p>${HOME.sections
   .map(({ title, text }) => `<h2>${title}</h2><p>${text}</p>`)
-  .join('')}</main>`;
+  .join('')}<footer>${ECOSYSTEM_LINKS.map(
+  ({ href, label }) => `<a href="${href}">${label}</a>`,
+).join('')}</footer></main>`;
 
 /** The shell as the home page. */
 export function renderHome(shell) {
