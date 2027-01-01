@@ -1,4 +1,6 @@
+import NetInfo from '@react-native-community/netinfo';
 import { focusManager, onlineManager, QueryClient } from '@tanstack/react-query';
+import { AppState } from 'react-native';
 import { BackendError } from '@/lib/backend-link';
 import { dropseaBackend } from '@/lib/dropsea-api';
 
@@ -8,9 +10,9 @@ function isUnreachable(error: unknown): boolean {
 }
 
 /**
- * Dropsea's React Query client, given to `OxyProvider`, which persists and
- * restores it. A request to Dropsea's backend is never retried here: its link
- * (`lib/dropsea-api`) keeps the one schedule every request to it follows.
+ * Dropsea's React Query client, provided to the app by `QueryClientProvider` in
+ * the root layout. A request to Dropsea's backend is never retried here: its
+ * link (`lib/dropsea-api`) keeps the one schedule every request to it follows.
  */
 export const queryClient = new QueryClient({
   defaultOptions: {
@@ -36,8 +38,23 @@ dropseaBackend.onRetryDue(() => {
     );
 });
 
-// The window back at the front (OxyProvider follows the app's state) and the network coming back
-// (OxyProvider follows the device's connectivity) bring the backend's next try forward.
+// What React Query treats as the window at the front and the network being up: the app's state
+// (the page's visibility on the web) and the device's connectivity. A link that reports connected
+// but explicitly unreachable (a captive portal) counts as offline. Each listener runs only while
+// something subscribes to the client.
+focusManager.setEventListener((setFocused) => {
+  const subscription = AppState.addEventListener('change', (state) =>
+    setFocused(state === 'active'),
+  );
+  return () => subscription.remove();
+});
+onlineManager.setEventListener((setOnline) =>
+  NetInfo.addEventListener((state) =>
+    setOnline(Boolean(state.isConnected && state.isInternetReachable !== false)),
+  ),
+);
+
+// The window back at the front and the network coming back bring the backend's next try forward.
 focusManager.subscribe((isFocused) => {
   if (isFocused) dropseaBackend.resume();
 });
