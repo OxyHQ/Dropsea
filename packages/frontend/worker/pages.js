@@ -36,3 +36,9 @@ export const HOME = {
     },
   ],
 };
+
+/** The links in the footer of the home page and of the app's sidebar (`strings.footer` words them). */
+export const ECOSYSTEM_LINKS = [
+  { href: 'https://mention.org/', label: 'Mention' },
+  { href: 'https://oxy.so/', label: 'Built by Oxy' },
+];

@@ -4,7 +4,8 @@ import path from 'node:path';
 import generate from '../scripts/generate-app-routes.js';
 import patterns from '../worker/app-routes.generated.json';
 import worker from '../worker/index.js';
-import { HOME, HOME_URL } from '../worker/pages.js';
+import { stringsFor } from '../lib/strings';
+import { ECOSYSTEM_LINKS, HOME, HOME_URL } from '../worker/pages.js';
 
 const read = (file) => readFileSync(path.join(import.meta.dir, '..', file), 'utf8');
 const SHELL = read('public/index.html');
@@ -71,6 +72,27 @@ describe('the web Worker', () => {
 
     // The prerender element uses the correct id.
     expect(html).toContain('id="static-home"');
+  });
+
+  test('links Mention and Oxy from the home page footer, followable', async () => {
+    const html = await (await get('/')).text();
+    const anchors = [...html.matchAll(/<a\b[^>]*>[^<]*<\/a>/g)].map((match) => match[0]);
+    expect(anchors).toEqual([
+      '<a href="https://mention.org/">Mention</a>',
+      '<a href="https://oxy.so/">Built by Oxy</a>',
+    ]);
+    expect(anchors.join('')).not.toMatch(/nofollow/i);
+    expect(html.match(/href="https:\/\/oxy\.so\/"/g)).toHaveLength(1);
+  });
+
+  test('words the footer links as the app does, in every language it speaks', () => {
+    const english = stringsFor('en').footer;
+    expect(ECOSYSTEM_LINKS.map((link) => link.label)).toEqual([
+      english.mention,
+      english.builtByOxy,
+    ]);
+    const spanish = stringsFor('es').footer;
+    expect(spanish.builtByOxy).not.toBe(english.builtByOxy);
   });
 
   test('serves a screen of the app unindexed, without the home page words', async () => {
