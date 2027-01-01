@@ -67,7 +67,7 @@ export function ListHeader({
           // A column header, said as one ("Name, ascending, column header"), as Finder's.
           accessibilityRole="columnheader"
           tabIndex={-1}
-          className="self-start"
+          style={{ alignSelf: 'flex-start' }}
         >
           {label}
         </Button>

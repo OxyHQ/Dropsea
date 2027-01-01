@@ -4,7 +4,7 @@
  * the folder the window showed; and, while the platform is still indexing, a
  * word that the results may not be complete yet.
  */
-import { ButtonGroup, ButtonGroupItem } from '@oxy.so/bloom/button-group';
+import { Button } from '@oxy.so/bloom/button';
 import { Text } from '@oxy.so/bloom/typography';
 import { View } from 'react-native';
 import { useLocale } from '@/hooks/use-locale';
@@ -32,24 +32,24 @@ export function SearchScopeBar({
       <Text variant="caption-1-medium" className="text-text-secondary">
         {words.scope}
       </Text>
-      <ButtonGroup size="xs" accessibilityLabel={words.scopeLabel}>
-        <ButtonGroupItem
-          selected={scope === 'computer'}
+      <Button.Group size="xs" accessibilityLabel={words.scopeLabel}>
+        <Button
+          pressed={scope === 'computer'}
           onPress={() => onScope('computer')}
           accessibilityLabel={words.thisComputer}
           testID="search-scope-computer"
         >
           {words.thisComputer}
-        </ButtonGroupItem>
-        <ButtonGroupItem
-          selected={scope === 'folder'}
+        </Button>
+        <Button
+          pressed={scope === 'folder'}
           onPress={() => onScope('folder')}
           accessibilityLabel={words.folder(folderName)}
           testID="search-scope-folder"
         >
           {words.folder(folderName)}
-        </ButtonGroupItem>
-      </ButtonGroup>
+        </Button>
+      </Button.Group>
       {isIndexing ? (
         <Text
           variant="caption-1-regular"

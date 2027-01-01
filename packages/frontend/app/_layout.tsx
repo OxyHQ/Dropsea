@@ -3,6 +3,7 @@ import '../global.css';
 import { OverlayInertBoundary, PortalOutlet, PortalProvider } from '@oxy.so/bloom/portal';
 import { BloomProvider } from '@oxy.so/bloom/provider';
 import { OxyProvider } from '@oxy.so/services/ui/client';
+import { QueryClientProvider } from '@tanstack/react-query';
 import { Slot } from 'expo-router';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
@@ -26,7 +27,6 @@ export default function RootLayout() {
           <OxyProvider
             oxyServices={oxyServices}
             clientId={OXY_CLIENT_ID}
-            queryClient={queryClient}
             language={{
               supportedLocales: SUPPORTED_LOCALES,
               fallbackLocale: FALLBACK_LOCALE,
@@ -38,15 +38,17 @@ export default function RootLayout() {
                 }),
             }}
           >
-            {/* Bloom's portaled surfaces on native (Settings' modal among them) paint in the
-                outlet, after the content they cover; the boundary hides that content from a
-                screen reader while a modal one is open (Bloom's docs/portal.mdx). */}
-            <PortalProvider>
-              <OverlayInertBoundary>
-                <Slot />
-              </OverlayInertBoundary>
-              <PortalOutlet />
-            </PortalProvider>
+            <QueryClientProvider client={queryClient}>
+              {/* Bloom's portaled surfaces on native (Settings' modal among them) paint in the
+                  outlet, after the content they cover; the boundary hides that content from a
+                  screen reader while a modal one is open (Bloom's docs/portal.mdx). */}
+              <PortalProvider>
+                <OverlayInertBoundary>
+                  <Slot />
+                </OverlayInertBoundary>
+                <PortalOutlet />
+              </PortalProvider>
+            </QueryClientProvider>
           </OxyProvider>
         </BloomProvider>
       </SafeAreaProvider>

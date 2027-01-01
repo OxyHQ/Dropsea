@@ -7,7 +7,7 @@
  * keeps the controls' room itself.
  */
 import { AppShellMenuButton, useAppShell } from '@oxy.so/bloom/app-shell';
-import { ButtonGroup, ButtonGroupItem } from '@oxy.so/bloom/button-group';
+import { Button } from '@oxy.so/bloom/button';
 import {
   RiArrowLeftSLine,
   RiArrowRightSLine,
@@ -90,9 +90,9 @@ export function Toolbar({
         <>
           {/* The drawer's button on a phone; nothing while the sidebar is in the window. */}
           <AppShellMenuButton />
-          <ButtonGroup accessibilityLabel={strings.appName}>
+          <Button.Group accessibilityLabel={strings.appName}>
             {navigationDock.available ? (
-              <ButtonGroupItem
+              <Button
                 iconOnly
                 leadingIcon={RiSideBarLine}
                 accessibilityLabel={
@@ -102,7 +102,7 @@ export function Toolbar({
                 testID="sidebar-toggle"
               />
             ) : null}
-            <ButtonGroupItem
+            <Button
               iconOnly
               leadingIcon={RiArrowLeftSLine}
               accessibilityLabel={strings.back}
@@ -110,7 +110,7 @@ export function Toolbar({
               onPress={onBack}
               testID="back"
             />
-            <ButtonGroupItem
+            <Button
               iconOnly
               leadingIcon={RiArrowRightSLine}
               accessibilityLabel={strings.forward}
@@ -118,25 +118,25 @@ export function Toolbar({
               onPress={onForward}
               testID="forward"
             />
-          </ButtonGroup>
+          </Button.Group>
         </>
       }
       title={title}
       actions={({ compact }) => (
         <>
           {onUpload ? (
-            <ButtonGroup accessibilityLabel={strings.menus.uploadFiles}>
-              <ButtonGroupItem
+            <Button.Group accessibilityLabel={strings.menus.uploadFiles}>
+              <Button
                 iconOnly
                 leadingIcon={RiUploadCloud2Line}
                 accessibilityLabel={strings.menus.uploadFiles}
                 onPress={onUpload}
                 testID="upload"
               />
-            </ButtonGroup>
+            </Button.Group>
           ) : null}
-          <ButtonGroup accessibilityLabel={strings.tags.button}>
-            <ButtonGroupItem
+          <Button.Group accessibilityLabel={strings.tags.button}>
+            <Button
               iconOnly
               leadingIcon={RiPriceTag3Line}
               accessibilityLabel={strings.tags.button}
@@ -144,45 +144,45 @@ export function Toolbar({
               onPress={() => onTags?.()}
               testID="tags-button"
             />
-          </ButtonGroup>
-          <ButtonGroup accessibilityLabel={strings.view}>
-            <ButtonGroupItem
+          </Button.Group>
+          <Button.Group accessibilityLabel={strings.view}>
+            <Button
               iconOnly
               leadingIcon={RiLayoutGridLine}
               accessibilityLabel={strings.asIcons}
-              selected={viewMode === 'icons'}
+              pressed={viewMode === 'icons'}
               onPress={() => onViewMode('icons')}
               testID="view-icons"
             />
-            <ButtonGroupItem
+            <Button
               iconOnly
               leadingIcon={RiListView}
               accessibilityLabel={strings.asList}
-              selected={viewMode === 'list'}
+              pressed={viewMode === 'list'}
               onPress={() => onViewMode('list')}
               testID="view-list"
             />
-            <ButtonGroupItem
+            <Button
               iconOnly
               leadingIcon={RiInformationLine}
               accessibilityLabel={
                 isPreviewShown ? strings.menus.hidePreview : strings.menus.showPreview
               }
-              selected={isPreviewShown}
+              pressed={isPreviewShown}
               onPress={() => onPreviewShown(!isPreviewShown)}
               testID="preview-toggle"
             />
-          </ButtonGroup>
+          </Button.Group>
           {compact && !isSearchOpen && search === '' && (searchTokens ?? []).length === 0 ? (
-            <ButtonGroup accessibilityLabel={strings.search}>
-              <ButtonGroupItem
+            <Button.Group accessibilityLabel={strings.search}>
+              <Button
                 iconOnly
                 leadingIcon={RiSearchLine}
                 accessibilityLabel={strings.search}
                 onPress={() => setSearchOpen(true)}
                 testID="search-button"
               />
-            </ButtonGroup>
+            </Button.Group>
           ) : (
             // The field widens while it holds tokens, so the words keep their room beside them.
             <View

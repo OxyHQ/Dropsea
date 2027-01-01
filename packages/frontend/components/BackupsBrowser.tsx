@@ -7,7 +7,6 @@
  * the window shows the folder now with what came back selected.
  */
 import { Button } from '@oxy.so/bloom/button';
-import { ButtonGroup, ButtonGroupItem } from '@oxy.so/bloom/button-group';
 import { EmptyState } from '@oxy.so/bloom/empty-state';
 import { RiArrowLeftSLine, RiArrowRightSLine, RiHistoryLine } from '@oxy.so/bloom/icons';
 import { Item } from '@oxy.so/bloom/item';
@@ -330,8 +329,8 @@ export function BackupsBrowser({ folderUri }: { folderUri: string }) {
           onBack={null}
           scrim="none"
           leading={
-            <ButtonGroup accessibilityLabel={strings.backups.timeline}>
-              <ButtonGroupItem
+            <Button.Group accessibilityLabel={strings.backups.timeline}>
+              <Button
                 iconOnly
                 leadingIcon={RiArrowLeftSLine}
                 accessibilityLabel={strings.backups.enclosing}
@@ -341,7 +340,7 @@ export function BackupsBrowser({ folderUri }: { folderUri: string }) {
                 }}
                 testID="backups-enclosing"
               />
-            </ButtonGroup>
+            </Button.Group>
           }
           title={title}
           actions={() => (
